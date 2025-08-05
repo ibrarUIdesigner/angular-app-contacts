@@ -1,0 +1,29 @@
+<header class="bg-white shadow-md">
+  <div class="container mx-auto px-4">
+    <div class="flex justify-between items-center py-3">
+      <!-- Logo -->
+      <div class="flex items-center">
+        <span class="text-xl font-bold text-blue-600">Angular App</span>
+      </div>
+      
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex space-x-6">
+        <a routerLink="/dashboard" routerLinkActive="text-blue-600 font-medium" class="text-gray-600 hover:text-blue-600">Dashboard</a>
+        <a routerLink="/contacts" routerLinkActive="text-blue-600 font-medium" class="text-gray-600 hover:text-blue-600">Contacts</a>
+      </nav>
+      
+      <!-- Mobile Menu Button -->
+      <button (click)="toggleMenu()" class="md:hidden focus:outline-none">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+        </svg>
+      </button>
+    </div>
+    
+    <!-- Mobile Navigation -->
+    <div *ngIf="isMenuOpen" class="md:hidden py-2 pb-4">
+      <a routerLink="/dashboard" routerLinkActive="text-blue-600 font-medium" class="block py-2 text-gray-600 hover:text-blue-600">Dashboard</a>
+      <a routerLink="/contacts" routerLinkActive="text-blue-600 font-medium" class="block py-2 text-gray-600 hover:text-blue-600">Contacts</a>
+    </div>
+  </div>
+</header>
